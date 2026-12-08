@@ -11,12 +11,24 @@ Core + Optional structure.
 - `templates/`: reusable Markdown templates.
 - `scripts/`: lightweight validation utilities.
 
+## Install
+
+The skill is developed in `Code/skills/` and linked into the agent skill roots:
+
+```bash
+ln -s "$HOME/Code/skills/project-documentation" \
+  "$HOME/.config/opencode/skills/project-documentation"
+ln -s "$HOME/Code/skills/project-documentation" \
+  "$HOME/.agents/skills/project-documentation"
+```
+
+Remove the links to uninstall. The directory name must match the `name` field
+in `SKILL.md`.
+
 ## Use
 
-Install this directory in an Agent Skills-compatible location supported by
-your agent. The exact installation path varies by agent.
-
 Ask the agent to:
+
 - Initialize documentation for this repository.
 - Organize the existing `docs/` directory.
 - Document a feature or architectural decision.
@@ -25,15 +37,17 @@ Ask the agent to:
 
 ## Validation
 
-Run from the repository root:
+Run against a project repository that has a `docs/` directory:
 
 ```bash
-python3 /path/to/project-documentation/scripts/validate_docs.py .
+python3 scripts/validate_docs.py /path/to/project
 ```
 
 The validator checks Markdown files under `docs/` for empty files, missing H1
-headings, duplicate heading text, and broken relative links. It is intentionally
-a basic check, not a full Markdown parser or semantic accuracy checker.
+headings, duplicate heading text, and broken relative links. Fenced code blocks
+and inline code are ignored, so example links and `#` comments are not parsed as
+headings. Broken links exit non-zero; other findings print warnings. It is
+intentionally basic, not a full Markdown parser or semantic accuracy checker.
 
 ## Standard philosophy
 

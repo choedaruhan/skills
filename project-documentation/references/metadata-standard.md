@@ -20,7 +20,7 @@ owner: team-or-role
 | Field | Required? | Meaning |
 |---|---|---|
 | `title` | Recommended | Human-readable document title |
-| `type` | Recommended for managed docs | overview, requirement, architecture, guide, specification, ADR, report |
+| `type` | Recommended for managed docs | overview, requirement, architecture, design, specification, guide, reference, adr, plan, changelog, report |
 | `status` | Optional | draft, review, approved, deprecated |
 | `updated` | Optional | Last substantive update, `YYYY-MM-DD` |
 | `owner` | Optional | Responsible team or role |
@@ -35,6 +35,10 @@ cannot be maintained reliably.
 - `approved`: accepted as the current project-level reference.
 - `deprecated`: retained for historical or compatibility reasons but no longer
   authoritative.
+
+Decision records use a different `status` vocabulary for their lifecycle
+(`proposed`, `accepted`, `rejected`, `superseded`, `deprecated`). See
+`decision-records.md`. Do not mix the two vocabularies in one document set.
 
 A document's approval status is not the implementation status of the feature it
 describes. State implementation status separately where needed.

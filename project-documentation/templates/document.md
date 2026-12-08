@@ -20,4 +20,6 @@ Describe verified information. Mark assumptions and proposals explicitly.
 
 ## Related Documents
 
-- [Related document](relative/path.md)
+List related documents as relative links, for example:
+
+- `../overview/project-context.md`

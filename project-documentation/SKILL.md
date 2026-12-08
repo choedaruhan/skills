@@ -1,10 +1,11 @@
 ---
 name: project-documentation
-description: >
-  Create, organize, write, update, and validate documentation for software
-  projects of any type. Use when setting up a project's docs directory,
-  documenting requirements or architecture, adding feature documentation,
-  reviewing documentation quality, or keeping docs aligned with implementation.
+description: >-
+  Use when a software project's documentation needs to be created, organized,
+  or maintained: setting up a docs/ directory, writing requirements,
+  architecture, design, or feature documentation, recording an architecture
+  decision, reviewing docs for accuracy or consistency, validating local
+  Markdown links, or resynchronizing docs after a code change.
 ---
 
 # Project Documentation
@@ -37,7 +38,7 @@ Identify the user's intent and run only the relevant workflow:
 - **Create**: write a new document from verified project context.
 - **Update**: synchronize relevant documents with a code or design change.
 - **Review**: assess accuracy, completeness, consistency, and usefulness.
-- **Validate**: mechanically check structure, metadata, and local links.
+- **Validate**: mechanically check structure and local links.
 - **Explain**: describe the existing documentation system without modifying it.
 
 If intent is ambiguous, ask one concise clarifying question before making
@@ -94,7 +95,18 @@ externally.
 ### 4. Execute
 
 - Create only documents that have meaningful content.
-- Use the relevant template from `templates/` when helpful.
+- Use the relevant template from `templates/` when helpful:
+
+  | Document | Template |
+  |---|---|
+  | Requirements | `templates/requirements.md` |
+  | Architecture overview | `templates/architecture.md` |
+  | Feature specification | `templates/specification.md` |
+  | Work plan | `templates/plan.md` |
+  | Architecture decision record | `templates/adr.md` |
+  | Changelog | `templates/changelog.md` |
+  | Anything else | `templates/document.md` |
+
 - Add links between related documents.
 - Use relative links for repository-local documents.
 - Include examples only when they are accurate and useful.
@@ -116,8 +128,18 @@ Check:
 - Index pages link to the important documents.
 - The result matches the scope of the user's request.
 
-Use `scripts/validate_docs.py` when available. If it cannot run in the current
-environment, perform the checks manually and state the limitation.
+Use `scripts/validate_docs.py` when available, passing the project root:
+
+```bash
+python3 <this-skill>/scripts/validate_docs.py /path/to/project
+```
+
+It checks Markdown under `docs/` for empty files, a missing top-level heading,
+duplicate heading text, and broken relative links. Broken links exit non-zero;
+the other findings are printed as warnings and do not fail the run. It does not
+parse full Markdown syntax or judge semantic accuracy, so verify content
+manually. If the script cannot run in the current environment, perform the
+checks manually and state the limitation.
 
 ### 6. Report
 
@@ -141,6 +163,8 @@ need API, security, data, operations, or platform-specific sections.
 
 Read `references/document-types.md`, `references/metadata-standard.md`, and
 `references/writing-guidelines.md` when creating or reviewing documents.
+Read `references/cross-reference-rules.md` when linking documents together or
+adding traceability between requirements, design, and tests.
 
 Default conventions:
 

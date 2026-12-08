@@ -73,3 +73,5 @@ Add these only when the project warrants them:
 - Keep the root `README.md` focused on project introduction and quick start.
   Use `docs/README.md` as the documentation map.
 - Do not create both `docs/README.md` and `docs/index.md` with overlapping roles.
+- `docs/templates/` holds document templates for that project. It is unrelated
+  to the `templates/` directory shipped inside this skill.
