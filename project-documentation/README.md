@@ -59,7 +59,7 @@ material lives in `references/`, `templates/`, and `scripts/`.
 
 `metadata.version` in `SKILL.md` mirrors the last release tag. Bump it only when
 cutting a release, not on every commit. Releases follow SemVer and are recorded
-as git tags (`v0.2.0`).
+as git tags (`v0.1.0`).
 
 ## License
 

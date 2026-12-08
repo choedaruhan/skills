@@ -7,7 +7,7 @@ description: >-
   decision, reviewing docs for accuracy or consistency, validating local
   Markdown links, or resynchronizing docs after a code change.
 metadata:
-  version: "0.2.0"
+  version: "0.1.0"
 license: MIT
 ---
 
