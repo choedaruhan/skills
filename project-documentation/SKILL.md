@@ -8,6 +8,7 @@ description: >-
   Markdown links, or resynchronizing docs after a code change.
 metadata:
   version: "0.2.0"
+license: MIT
 ---
 
 # Project Documentation
