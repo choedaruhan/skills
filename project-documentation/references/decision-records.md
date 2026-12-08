@@ -5,6 +5,13 @@ multiple components, interfaces, security, operations, or long-term maintenance.
 
 Do not create an ADR for routine implementation details.
 
+## Materiality test
+
+Write an ADR when a future reader would pay to rediscover *why* this choice was
+made over its alternatives. A cheap-to-reverse choice belongs with the work that
+carries it — a plan, an issue, or a commit message — not in an ADR. When in
+doubt, record the choice where the work lives.
+
 ## Suggested naming
 
 `docs/architecture/decisions/0001-short-title.md`

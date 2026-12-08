@@ -62,6 +62,25 @@ Add these only when the project warrants them:
 | Infrastructure repository | architecture, environments, deployment, recovery |
 | Research/experimental project | context, hypotheses, experiments, findings |
 
+## Indexed or it doesn't exist
+
+Every document under `docs/` is reachable from an index: `docs/README.md` links
+the top-level sections, and every other file is linked from its directory index
+or from a parent document. An unreachable file is invisible to readers and to
+agents, and it drifts unnoticed.
+
+## Organize by user need
+
+Group documents by what the reader is trying to do, not by the team or code
+layer that produced them. A tree that mirrors the source tree forces readers to
+reconstruct the architecture before they can find an answer.
+
+## Document size
+
+Aim for a body under roughly 200 lines. Treat a longer document as a signal to
+split by audience or responsibility, never by length alone, and never at the
+cost of the reasoning that makes the document worth reading.
+
 ## Naming and scale
 
 - Prefer descriptive names over numeric prefixes. Numeric prefixes are allowed

@@ -14,6 +14,10 @@ Review documentation when a change affects:
 Not every code change needs a documentation change. A local refactor with no
 documented behavioral or operational impact may need no update.
 
+A structural change is different: a new module, moved files, a schema or data
+flow change, or a new external dependency updates the relevant document and any
+diagram in the same change. Deferring it is how documentation starts to drift.
+
 ## Update process
 
 1. Identify the behavior or contract changed.

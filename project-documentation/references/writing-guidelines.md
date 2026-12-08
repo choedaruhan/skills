@@ -39,6 +39,24 @@ Do not force every heading into every file.
 Commands and code examples must be checked against the repository when possible.
 Mark illustrative pseudocode as such. Never invent successful output.
 
+## Quality tests
+
+Functional quality is measurable and independent: accuracy, completeness,
+consistency, precision, usefulness. Check each one separately. A document that
+is accurate but incomplete fails as surely as one that is wrong, and a complete
+document can still be useless.
+
+Deep quality is judged, not measured: does it feel good to use, does it
+anticipate the reader's next question, is anything on the page there for the
+author's benefit rather than the reader's? Deep quality is built on functional
+quality; no amount of good writing compensates for an inaccuracy.
+
+Before finishing, ask:
+
+- Can the intended reader find the answer without reading the whole page?
+- Does every section answer the question this page's mode promises?
+- What can be deleted without losing information?
+
 ## Links
 
 Use relative links for files within the repository. Link to the authoritative

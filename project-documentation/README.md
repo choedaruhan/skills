@@ -44,10 +44,16 @@ python3 scripts/validate_docs.py /path/to/project
 ```
 
 The validator checks Markdown files under `docs/` for empty files, missing H1
-headings, duplicate heading text, and broken relative links. Fenced code blocks
-and inline code are ignored, so example links and `#` comments are not parsed as
-headings. Broken links exit non-zero; other findings print warnings. It is
-intentionally basic, not a full Markdown parser or semantic accuracy checker.
+headings, duplicate heading text, broken relative links, unknown `type` or
+`status` values, invalid `updated` dates, orphan documents that no index links
+to, and bodies over about 200 lines. Fenced code blocks and inline code are
+ignored, so example links and `#` comments are not parsed as headings. Broken
+links exit non-zero; the other findings print warnings. It is intentionally
+basic, not a full Markdown parser or semantic accuracy checker.
+
+The skill follows the [Agent Skills specification](https://agentskills.io/specification):
+`SKILL.md` carries `name`, `description`, and `metadata`, and all supporting
+material lives in `references/`, `templates/`, and `scripts/`.
 
 ## Standard philosophy
 

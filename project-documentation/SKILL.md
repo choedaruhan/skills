@@ -6,6 +6,8 @@ description: >-
   architecture, design, or feature documentation, recording an architecture
   decision, reviewing docs for accuracy or consistency, validating local
   Markdown links, or resynchronizing docs after a code change.
+metadata:
+  version: "0.2.0"
 ---
 
 # Project Documentation
@@ -120,7 +122,9 @@ Check:
 
 - Directory and file names are consistent.
 - Every document has a clear purpose and audience.
+- Each page serves a single documentation mode and does not blend modes.
 - Internal links resolve.
+- Every document is reachable from the docs index; no orphan files.
 - No obvious duplicated or contradictory source of truth exists.
 - Planned features are not presented as implemented.
 - Dates, versions, commands, paths, and API examples are supported.
@@ -135,11 +139,12 @@ python3 <this-skill>/scripts/validate_docs.py /path/to/project
 ```
 
 It checks Markdown under `docs/` for empty files, a missing top-level heading,
-duplicate heading text, and broken relative links. Broken links exit non-zero;
-the other findings are printed as warnings and do not fail the run. It does not
-parse full Markdown syntax or judge semantic accuracy, so verify content
-manually. If the script cannot run in the current environment, perform the
-checks manually and state the limitation.
+duplicate heading text, broken relative links, unknown `type`/`status` values,
+invalid `updated` dates, documents that no index links to, and bodies over about
+200 lines. Broken links exit non-zero; every other finding is a warning and does
+not fail the run. It does not parse full Markdown syntax or judge semantic
+accuracy, so verify content and mode manually. If the script cannot run in the
+current environment, perform the checks manually and state the limitation.
 
 ### 6. Report
 
@@ -180,11 +185,22 @@ Default conventions:
 Metadata is optional for small documents. Use it when lifecycle, ownership,
 review, or traceability makes it valuable.
 
+## Choose the mode
+
+Before writing, decide which user need the page serves: tutorial, how-to guide,
+reference, or explanation. The mode sets the structure, the tone, and the test
+the page must pass. Read `references/document-types.md`.
+
+Do not blend modes on one page. A tutorial that stops to explain architecture
+and a reference that turns into a walkthrough both fail their reader. Link to a
+separate page in the other mode instead.
+
 ## Decision records
 
 Record consequential, durable technical decisions using the ADR template.
-Do not create an ADR for every minor implementation choice. Read
-`references/decision-records.md`.
+Write one when a future reader would pay to rediscover *why* this choice was made
+over its alternatives; put a cheap-to-reverse choice in the plan or commit that
+carries it. Read `references/decision-records.md`.
 
 ## Maintenance
 
