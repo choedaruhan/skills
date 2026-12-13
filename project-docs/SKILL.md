@@ -1,11 +1,12 @@
 ---
 name: project-docs
 description: >-
-  Use when a software project's documentation needs to be created, organized,
-  or maintained: setting up a docs/ directory, writing requirements,
-  architecture, design, or feature documentation, recording an architecture
-  decision, reviewing docs for accuracy or consistency, validating local
-  Markdown links, or resynchronizing docs after a code change.
+  Manage project documentation under docs/ using the Project Documentation
+  Standard (PDS). Use when creating, initializing, organizing, reviewing,
+  updating, or validating software project documentation: setting up docs/,
+  writing requirements, architecture, design, specification, or ADR documents,
+  applying Diátaxis modes, recording an architecture decision, checking local
+  Markdown links, or resynchronizing docs after code changes.
 metadata:
   version: "0.1.0"
 license: MIT
@@ -34,15 +35,17 @@ language, framework, or project type.
 
 ## Choose the workflow
 
-Identify the user's intent and run only the relevant workflow:
+Identify the user's intent and run only the required stages:
 
-- **Initialize**: establish a documentation structure for a project.
-- **Organize**: inspect and improve an existing `docs/` directory.
-- **Create**: write a new document from verified project context.
-- **Update**: synchronize relevant documents with a code or design change.
-- **Review**: assess accuracy, completeness, consistency, and usefulness.
-- **Validate**: mechanically check structure and local links.
-- **Explain**: describe the existing documentation system without modifying it.
+| Workflow | Goal | Stages | Edits files? |
+|---|---|---|---|
+| **Initialize** | Establish a new `docs/` structure | Inspect → Assess → Plan → Execute → Validate → Report | Yes |
+| **Organize** | Restructure or clean up existing `docs/` | Inspect → Assess → Plan → Execute → Validate → Report | Yes (plan approval for moves/deletes) |
+| **Create** | Write a new document from verified context | Inspect → Assess → Execute → Validate → Report | Yes |
+| **Update** | Sync affected docs after a code or design change | Inspect → Assess → Execute → Validate → Report | Yes |
+| **Review** | Audit accuracy, completeness, and mode purity | Inspect → Assess → Validate → Report | No |
+| **Validate** | Mechanically check structure and local links | Validate → Report | No |
+| **Explain** | Describe the current documentation system | Inspect → Report | No |
 
 If intent is ambiguous, ask one concise clarifying question before making
 significant changes. For a clear request, proceed without unnecessary questions.
@@ -100,15 +103,15 @@ externally.
 - Create only documents that have meaningful content.
 - Use the relevant template from `templates/` when helpful:
 
-  | Document | Template |
-  |---|---|
-  | Requirements | `templates/requirements.md` |
-  | Architecture overview | `templates/architecture.md` |
-  | Feature specification | `templates/specification.md` |
-  | Work plan | `templates/plan.md` |
-  | Architecture decision record | `templates/adr.md` |
-  | Changelog | `templates/changelog.md` |
-  | Anything else | `templates/document.md` |
+  | Document | Template | Use when |
+  |---|---|---|
+  | Requirements | `templates/requirements.md` | Defining goals, non-goals, constraints, and acceptance criteria |
+  | Architecture overview | `templates/architecture.md` | Explaining system boundaries, components, and data flow |
+  | Feature specification | `templates/specification.md` | Documenting exact contracts, rules, errors, and edge cases |
+  | Work plan | `templates/plan.md` | Sequencing tasks, dependencies, and risks |
+  | Architecture decision record | `templates/adr.md` | Recording a costly-to-reverse technical choice and its rationale |
+  | Changelog | `templates/changelog.md` | Tracking notable changes when no external tracker is authoritative |
+  | Anything else | `templates/document.md` | Guides, explanations, reports, or general reference pages |
 
 - Add links between related documents.
 - Use relative links for repository-local documents.
@@ -133,11 +136,15 @@ Check:
 - Index pages link to the important documents.
 - The result matches the scope of the user's request.
 
-Use `scripts/validate_docs.py` when available, passing the project root:
+Use `scripts/validate_docs.py` when available, passing the project root. Resolve
+the script relative to the directory containing the loaded `SKILL.md`:
 
 ```bash
-python3 <this-skill>/scripts/validate_docs.py /path/to/project
+python3 <skill-dir>/scripts/validate_docs.py /path/to/project
 ```
+
+Typically `~/.agents/skills/project-docs/scripts/validate_docs.py` or
+`~/.config/opencode/skills/project-docs/scripts/validate_docs.py`.
 
 It checks Markdown under `docs/` for empty files, a missing top-level heading,
 duplicate heading text, broken relative links, unknown `type`/`status` values,
