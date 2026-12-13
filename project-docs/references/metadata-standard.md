@@ -28,6 +28,10 @@ owner: team-or-role
 Do not fabricate owners, dates, versions, or approval status. Avoid metadata that
 cannot be maintained reliably.
 
+Write `type` and `status` in lowercase. The validator compares both
+case-insensitively, so `Proposed` is accepted, but lowercase keeps values
+consistent across documents.
+
 ## Status meanings
 
 - `draft`: incomplete or not yet reviewed.

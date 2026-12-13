@@ -69,6 +69,10 @@ the top-level sections, and every other file is linked from its directory index
 or from a parent document. An unreachable file is invisible to readers and to
 agents, and it drifts unnoticed.
 
+Dated records are exempt. A file named `YYYY-MM-DD-…` captures a moment —
+a plan, a benchmark run, an investigation — and is not maintained as a living
+document, so it does not need an index entry.
+
 ## Organize by user need
 
 Group documents by what the reader is trying to do, not by the team or code

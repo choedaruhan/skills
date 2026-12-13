@@ -27,6 +27,7 @@ ALLOWED_TYPES = {
 APPROVAL_STATUS = {"draft", "review", "approved", "deprecated"}
 ADR_STATUS = {"proposed", "accepted", "rejected", "superseded", "deprecated"}
 INDEX_NAMES = {"readme.md", "index.md"}
+DATE_PREFIX_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-")
 MAX_BODY_LINES = 200
 
 
@@ -90,14 +91,16 @@ def check_frontmatter(rel, fields, body):
     issues = []
     if not fields:
         return issues
-    doc_type = fields.get("type")
-    status = fields.get("status")
+    raw_type = fields.get("type")
+    raw_status = fields.get("status")
+    doc_type = raw_type.casefold() if raw_type else None
+    status = raw_status.casefold() if raw_status else None
     if doc_type and doc_type not in ALLOWED_TYPES:
-        issues.append(f"unknown type: {doc_type}")
+        issues.append(f"unknown type: {raw_type}")
     if status:
         vocabulary = ADR_STATUS if doc_type == "adr" else APPROVAL_STATUS
         if status not in vocabulary:
-            issues.append(f"status '{status}' is not valid for type '{doc_type or 'document'}'")
+            issues.append(f"status '{raw_status}' is not valid for type '{raw_type or 'document'}'")
     updated = fields.get("updated")
     if updated and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", updated):
         issues.append(f"updated is not YYYY-MM-DD: {updated}")
@@ -118,6 +121,7 @@ def main():
     failures = 0
     referenced = set()
     parsed = {}
+    long_docs = []
 
     for path in docs:
         text = path.read_text(encoding="utf-8")
@@ -152,14 +156,24 @@ def main():
             warnings += 1
             print(f"WARNING {rel}: {issue}")
 
-        if not is_index and not in_templates and path not in referenced and path.parent not in referenced:
+        is_dated_record = bool(DATE_PREFIX_RE.match(path.name))
+        if (not is_index and not in_templates and not is_dated_record
+                and path not in referenced and path.parent not in referenced):
             warnings += 1
             print(f"WARNING {rel}: not linked from any document (orphan)")
 
         body_lines = len(body.strip().splitlines())
         if not is_index and body_lines > MAX_BODY_LINES:
-            warnings += 1
-            print(f"WARNING {rel}: {body_lines} body lines (target ~{MAX_BODY_LINES})")
+            long_docs.append((body_lines, rel))
+
+    if long_docs:
+        long_docs.sort(reverse=True)
+        warnings += 1
+        longest = ", ".join(f"{rel} ({lines})" for lines, rel in long_docs[:3])
+        print(
+            f"WARNING {len(long_docs)} document(s) exceed ~{MAX_BODY_LINES} body lines; "
+            f"longest: {longest}"
+        )
 
     print(
         f"Checked {len(docs)} Markdown file(s); "
