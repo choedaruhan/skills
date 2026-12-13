@@ -13,16 +13,23 @@ Core + Optional structure.
 
 ## Install
 
-The skill is developed in `Code/skills/` and linked into the agent skill roots:
+The skill is developed in `Code/skills/` and installed into the agent skill
+roots. Roots that follow symlinks can be linked:
 
 ```bash
-ln -s "$HOME/Code/skills/project-documentation" \
-  "$HOME/.config/opencode/skills/project-documentation"
-ln -s "$HOME/Code/skills/project-documentation" \
-  "$HOME/.agents/skills/project-documentation"
+ln -s "$HOME/Code/skills/project-docs" \
+  "$HOME/.config/opencode/skills/project-docs"
 ```
 
-Remove the links to uninstall. The directory name must match the `name` field
+Roots that do not follow symlinks (for example `byeoljari` scanning
+`$HOME/.agents/skills`) need a copy instead, re-synced after each change:
+
+```bash
+rm -rf "$HOME/.agents/skills/project-docs"
+cp -R "$HOME/Code/skills/project-docs" "$HOME/.agents/skills/project-docs"
+```
+
+Remove the link or copy to uninstall. The directory name must match the `name` field
 in `SKILL.md`.
 
 ## Use

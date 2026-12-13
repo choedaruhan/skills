@@ -9,7 +9,7 @@ a `SKILL.md` entry point plus optional `references/`, `templates/`, and
 
 | Skill | What it does |
 |---|---|
-| [project-documentation](project-documentation/) | Creates, organizes, and maintains a project's `docs/` using Diátaxis modes, a Core + Optional structure, and a link/orphan validator. |
+| [project-docs](project-docs/) | Creates, organizes, and maintains a project's `docs/` using Diátaxis modes, a Core + Optional structure, and a link/orphan validator. |
 
 ## Install
 
@@ -18,18 +18,26 @@ skill root:
 
 ```bash
 git clone https://github.com/choidaruhan/skills.git ~/Code/skills
-ln -s ~/Code/skills/project-documentation \
-  ~/.config/opencode/skills/project-documentation
+ln -s ~/Code/skills/project-docs \
+  ~/.config/opencode/skills/project-docs
 ```
 
 Use the destination your agent reads (`~/.claude/skills`, `~/.agents/skills`,
 and so on). The symlink name must match the `name` field in `SKILL.md`.
 
+Some roots do not follow symlinks; `byeoljari`, which scans
+`~/.agents/skills`, is one. There the folder must be a real copy:
+
+```bash
+rm -rf ~/.agents/skills/project-docs
+cp -R ~/Code/skills/project-docs ~/.agents/skills/project-docs
+```
+
 ## Layout
 
 ```
 skills/
-└── project-documentation/
+└── project-docs/
     ├── SKILL.md
     ├── LICENSE
     ├── references/

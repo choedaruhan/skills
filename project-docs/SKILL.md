@@ -1,5 +1,5 @@
 ---
-name: project-documentation
+name: project-docs
 description: >-
   Use when a software project's documentation needs to be created, organized,
   or maintained: setting up a docs/ directory, writing requirements,
