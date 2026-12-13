@@ -68,6 +68,25 @@ material lives in `references/`, `templates/`, and `scripts/`.
 cutting a release, not on every commit. Releases follow SemVer and are recorded
 as git tags (`v0.1.0`).
 
+### Release checklist
+
+1. Update `metadata.version` in `SKILL.md` and commit.
+2. Tag the commit and push both:
+
+   ```bash
+   git tag vX.Y.Z
+   git push origin main --tags
+   ```
+
+3. Re-copy into roots that do not follow symlinks:
+
+   ```bash
+   rm -rf "$HOME/.agents/skills/project-docs"
+   cp -R "$HOME/Code/skills/project-docs" "$HOME/.agents/skills/project-docs"
+   ```
+
+4. Verify the updated skill is indexed cleanly by the agent that reads that root.
+
 ## License
 
 MIT. See `LICENSE`.
