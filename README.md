@@ -17,7 +17,7 @@ Clone the repository, then link the skill folder you want into your agent's
 skill root:
 
 ```bash
-git clone https://github.com/choidaruhan/skills.git ~/Code/skills
+git clone https://github.com/choedaruhan/skills.git ~/Code/skills
 ln -s ~/Code/skills/project-docs \
   ~/.config/opencode/skills/project-docs
 ```
